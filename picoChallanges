@@ -1,0 +1,62 @@
+Web Exploitation
+1 Head Dump :-
+    Explor the Application And Find the End point 
+    if you Finded the End point you'll go in Api Section and Find the Dump API 
+    excute the Api and Download Response  file and use your Linux Skill and find the flag 
+2 Web  Decode :- 
+    Inspect the Web site and Explor all page's 
+    Inspect All page which you Found in web site 
+    in contact page you'll find a base 64 string
+3 Local Authority :-
+    see the web site and first time try to login with any password and user name 
+    after the step 1 you'll see the script of web site is on your faild login page 
+    debug the script and you'll see Admin token is Able to Seen in script
+    in console section just copy and past tha Admin token and submit the token 
+4. Unminify (Code Analysis)
+    Objective: Minified (Single line) source code mein se flag ko nikaalna.
+
+    The Problem: Website ka saara HTML/JavaScript code ek hi lambi line mein "squished" (minify) tha, jisse manually padhna mushkil tha.
+
+    The Hack: 1.  Browser mein Page Source (Ctrl+U) open kiya.
+    2.  Kyunki code ek hi line mein tha, toh aankhon se flag dhoondne ke bajaye Search Tool (Ctrl+F) ka use kiya.
+        3.  Flag format picoCTF{} search karte hi seedha hidden flag highlight ho gaya.
+
+    Key Lesson: Minification security nahi hai! Sensitive data ko code mein kabhi bhi hardcode nahi karna chahiye, chahe aap use kitna hi "compress" kyun na kar dein.
+5. Cookie Monster (Cookie Analysis & Decoding)
+    Objective: Browser cookies mein chhupi hui sensitive information (recipe/flag) ko nikaalna.
+
+    The Problem: Website par flag directly visible nahi tha, lekin challenge ka naam "Cookie" tha, jo ek bada hint tha.
+
+    The Hack: 1.  Browser Console open karke document.cookie command run ki.
+    2.  Ek encoded string mili: secret_recipe=cGljb0NURntjMDBrMWVfbTBuc3Rlcl9sMHZlc19jMDBraWVzXzQ3MzZGNkNCfQ%3D%3D.
+    3.  Is string ko copy karke Base64 Decode kiya (Linux mein echo "string" | base64 -d ya online decoder se).
+    4.  Decoding ke baad real flag picoCTF{c00k1e_m0nster_l0ves_c00kies_4736F6CB} mil gaya.
+
+    Key Lesson: Cookies mein kabhi bhi sensitive data plain text ya easily decodable format (jaise Base64) mein nahi rakhna chahiye. Base64 sirf encoding hai, encryption nahi!
+6. Inspect HTML (Comment Analysis)
+    Objective: Website ke source code mein chhupi hui hidden information (Comments) ko dhoondna.
+
+    The Problem: Page par direct koi flag nahi dikh raha tha, lekin challenge ka naam "Inspect" tha, jo ki ek direct hint tha browser tools use karne ka.
+
+    The Hack: 1.  Website par Right Click karke Inspect (F12) ya View Page Source (Ctrl+U) open kiya.
+    2.  HTML structure ko scroll karke check kiya.
+    3.  HTML comments `` ke andar flag picoCTF{1n5p3t0r_0f_h7ml_1fd8425b} likha hua mil gaya.
+
+    Key Lesson: Production code mein kabhi bhi sensitive comments nahi chhodne chahiye. Inhe "Information Leakage" vulnerability kaha jata hai.
+Cryptography
+1 Stego RSA:-
+    download all file from the challange in your kali , you can use wget command 
+    check Strings and Meta data of image file  , by using strigns or exiftool command 
+    now you'll see a encoded data , like base64 , hex ect ect 
+    deocde  that data and you'll see a Private Key of RSA 
+    make an file name of private.pem , by using nano private.pem
+    now check the key is valid , by using openssl rsa -in private.pem -check , if ans is - RSA key ok then your key is valid otherwise you did't follow the steps 
+    now decrypt the enc file which we get from challange 
+    by using this command :
+        openssl rsautl -decrypt \ 
+        -inkey private.pem \
+        -in flag.enc \
+        -out decrypt_flag.txt \ 
+
+
+
