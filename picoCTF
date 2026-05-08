@@ -1,0 +1,890 @@
+# 📊 picoCTF Progress Tracker
+
+## 🧠 Overall Stats
+
+* **Easy:** 85
+* **Medium:** 28
+* **Hard:** 1
+
+---
+
+# 🌐 Web Exploitation Writeups
+
+---
+
+## 📄 Challenge: Head Dump
+
+### 🔍 Overview
+
+The goal was to explore the web application and identify hidden API endpoints that could expose sensitive data.
+
+### 🧠 Analysis
+
+* Explored all available pages of the application
+* Identified an API endpoint that returned a data dump
+
+### ⚙️ Steps
+
+1. Navigated through the application
+2. Found the API endpoint
+3. Accessed the endpoint directly
+4. Downloaded the response
+5. Used Linux tools to analyze the file
+
+### 🏁 Flag
+
+Successfully extracted from the API response.
+
+### 💡 Key Learning
+
+APIs may expose sensitive data if not properly secured.
+
+---
+
+## 📄 Challenge: Web Decode
+
+### 🔍 Overview
+
+The goal was to find hidden encoded data in the website.
+
+### 🧠 Analysis
+
+* Inspected all pages
+* Found encoded data in the **Contact page**
+
+### ⚙️ Steps
+
+1. Opened Developer Tools (F12)
+2. Inspected all pages
+3. Found a Base64 encoded string
+4. Decoded it
+
+### 🏁 Flag
+
+Extracted after decoding.
+
+### 💡 Key Learning
+
+Always inspect all pages and look for encoded data.
+
+---
+
+## 📄 Challenge: Local Authority
+
+### 🔍 Overview
+
+The goal was to bypass login authentication.
+
+### 🧠 Analysis
+
+* Failed login revealed JavaScript code
+* Found admin token in script
+
+### ⚙️ Steps
+
+1. Attempted login with random credentials
+2. Inspected page source
+3. Found admin token in script
+4. Used browser console to submit token
+
+### 🏁 Flag
+
+Access granted using admin token.
+
+### 💡 Key Learning
+
+Sensitive tokens should never be exposed in client-side code.
+
+---
+
+## 📄 Challenge: Unminify
+
+### 🔍 Overview
+
+The challenge involved analyzing minified code.
+
+### 🧠 Analysis
+
+* Code was compressed into a single line
+
+### ⚙️ Steps
+
+1. Opened page source (Ctrl+U)
+2. Used search (Ctrl+F)
+3. Searched for `picoCTF{}`
+
+### 🏁 Flag
+
+Found directly in source.
+
+### 💡 Key Learning
+
+Minification is not a security measure.
+
+---
+
+## 📄 Challenge: Cookie Monster
+
+### 🔍 Overview
+
+The goal was to extract hidden data from cookies.
+
+### 🧠 Analysis
+
+* Found encoded cookie value
+
+### ⚙️ Steps
+
+1. Opened browser console
+2. Ran:
+
+   ```javascript
+   document.cookie
+   ```
+3. Found Base64 encoded value
+4. Decoded it
+
+### 🏁 Flag
+
+```
+picoCTF{c00k1e_m0nster_l0ves_c00kies_4736F6CB}
+```
+
+### 💡 Key Learning
+
+Base64 is encoding, not encryption.
+
+---
+
+## 📄 Challenge: Inspect HTML
+
+### 🔍 Overview
+
+The goal was to find hidden data in HTML comments.
+
+### 🧠 Analysis
+
+* Checked page source
+
+### ⚙️ Steps
+
+1. Opened Developer Tools
+2. Inspected HTML
+3. Found comment containing flag
+
+### 🏁 Flag
+
+```
+picoCTF{1n5p3t0r_0f_h7ml_1fd8425b}
+```
+
+### 💡 Key Learning
+
+Comments can leak sensitive information.
+
+---
+
+## 📄 Challenge: Intro to Burp (OTP Bypass)
+
+### 🔍 Overview
+
+The goal was to bypass OTP verification.
+
+### 🧠 Analysis
+
+* OTP parameter was sent in request
+* Server did not validate missing OTP properly
+
+### ⚙️ Steps
+
+1. Intercepted request using Burp Suite
+2. Sent request to Repeater
+3. Removed `otp` parameter
+4. Forwarded modified request
+
+### 🏁 Flag
+
+```
+picoCTF{#0TP_Bypvss_SuCc3$S_b3fa4f1a}
+```
+
+### 💡 Key Learning
+
+Missing parameters can bypass validation.
+
+---
+
+## 📄 Challenge: Bookmarklet
+
+### 🔍 Overview
+
+The flag was hidden in a JavaScript bookmarklet.
+
+### 🧠 Analysis
+
+* JavaScript code revealed the flag
+
+### ⚙️ Steps
+
+1. Copied bookmarklet code
+2. Opened browser console
+3. Executed the script
+
+### 🏁 Flag
+
+```
+picoCTF{p@g3_turn3r_1d1ba7e0}
+```
+
+### 💡 Key Learning
+
+Client-side code should not store sensitive data.
+
+---
+
+## 📄 Challenge: Logon (Cookie Manipulation)
+
+### 🔍 Overview
+
+The goal was to gain admin access.
+
+### 🧠 Analysis
+
+* Found `admin` cookie
+
+### ⚙️ Steps
+
+1. Logged in with any credentials
+2. Opened Developer Tools → Application → Cookies
+3. Changed `admin=False` to `admin=True`
+4. Refreshed page
+
+### 🏁 Flag
+
+```
+picoCTF{th3_c0nsp1r4cy_l1v3s_4d184b0d}
+```
+
+### 💡 Key Learning
+
+Client-side trust leads to privilege escalation.
+
+---
+-----------------------------------------------------------------------------------------------------------------------
+# 🔐 Cryptography Writeups
+
+---
+
+## 📄 Challenge: Stego RSA
+
+### 🔍 Overview
+
+The goal was to extract a hidden RSA private key from an image and use it to decrypt an encrypted flag.
+
+---
+
+### 🧠 Analysis
+
+* The challenge provided an image and an encrypted file
+* Hidden data was suspected inside the image
+* Extracted data revealed an RSA private key
+
+---
+
+### ⚙️ Steps
+
+1. Downloaded all files:
+
+```bash id="s1"
+wget <challenge-files>
+```
+
+2. Checked metadata:
+
+```bash id="s2"
+exiftool image.png
+```
+
+3. Extracted hidden strings:
+
+```bash id="s3"
+strings image.png
+```
+
+4. Found encoded data → decoded it to get RSA private key
+
+5. Saved key:
+
+```bash id="s4"
+nano private.pem
+```
+
+6. Verified key:
+
+```bash id="s5"
+openssl rsa -in private.pem -check
+```
+
+7. Decrypted flag:
+
+```bash id="s6"
+openssl rsautl -decrypt -inkey private.pem -in flag.enc -out flag.txt
+```
+
+---
+
+### 🏁 Flag
+
+Extracted after decryption.
+
+---
+
+### 💡 Key Learning
+
+* Hidden data can exist inside images
+* RSA requires private key for decryption
+* Tools like `strings` and `exiftool` are useful for reconnaissance
+
+---
+
+## 📄 Challenge: Substitution 0
+
+### 🔍 Overview
+
+The goal was to decode a substitution cipher using a given key.
+
+---
+
+### 🧠 Analysis
+
+* A key was provided
+* Each letter was replaced using a fixed mapping
+
+---
+
+### ⚙️ Steps
+
+Used Python script:
+
+```python id="s7"
+alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+
+key = input("Enter key: ")
+text = input("Enter text: ")
+
+table = str.maketrans(key, alphabet)
+decoded = text.translate(table)
+
+print(decoded)
+```
+
+---
+
+### 🏁 Flag
+
+```id="s8"
+picoCTF{5UB5717U710N_3V0LU710N_357BF9FF}
+```
+
+---
+
+### 💡 Key Learning
+
+* Substitution cipher uses fixed mapping
+* Python `maketrans()` is very powerful
+* Given key makes decoding easy
+
+---
+
+## 📄 Challenge: Frequency Attack
+
+### 🔍 Overview
+
+The ciphertext was encoded using substitution cipher. The goal was to decode it using frequency analysis.
+
+---
+
+### 🧠 Analysis
+
+* No key was provided
+* Used common English letter frequency (E, T, A, O)
+* Applied trial-and-error mapping
+
+---
+
+### ⚙️ Steps
+
+1. Used custom Python script
+2. Applied frequency analysis
+3. Adjusted mapping manually
+4. Verified readable text
+
+---
+
+### 🏁 Flag
+
+```id="s9"
+picoCTF{FR3QU3NCY_4774CK5_4R3_C001_4871E6FB}
+```
+
+---
+
+### 💡 Key Learning
+
+* Frequency analysis is powerful for substitution ciphers
+* Pattern recognition is important
+* Manual correction is often required
+
+---
+
+## 📄 Challenge: Substitution 2 (N-gram Analysis)
+
+### 🔍 Overview
+
+The challenge required decoding a substitution cipher using N-gram and frequency analysis.
+
+---
+
+### 🧠 Analysis
+
+* Ciphertext was complex
+* Used patterns like "THE", "ING"
+* Required tool + manual correction
+
+---
+
+### ⚙️ Steps
+
+1. Used online substitution tool
+2. Pasted ciphertext
+3. Generated approximate plaintext
+4. Manually corrected errors
+
+---
+
+### 🏁 Flag
+
+```id="s10"
+picoCTF{N6R4M_4N41Y515_15_73D10U5_702F03FC}
+```
+
+---
+
+### 💡 Key Learning
+
+* N-gram analysis improves accuracy
+* Tools help but manual thinking is required
+* Substitution cipher is weak with enough data
+
+---
+
+## 🧠 Final Crypto Learnings
+
+* Encoding ≠ Encryption
+* Substitution ciphers are weak
+* Frequency & pattern analysis are key techniques
+* Combining tools + logic gives best results
+
+---
+------------------------------------------------------------------------------------------------------------------
+# 🕵️ Digital Forensics Writeups
+
+---
+
+## 📄 Challenge: What Lies Within (LSB Steganography)
+
+### 🔍 Overview
+
+The goal was to extract a hidden flag from an image file using steganography techniques.
+
+---
+
+### 🧠 Analysis
+
+* The image did not reveal anything visually
+* Metadata and strings also did not show useful data
+* Suspected hidden data in pixel bits (LSB technique)
+
+---
+
+### ⚙️ Steps
+
+1. Checked metadata:
+
+```bash id="f1"
+exiftool buildings.png
+```
+
+2. Extracted strings:
+
+```bash id="f2"
+strings buildings.png | grep pico
+```
+
+3. Verified file type:
+
+```bash id="f3"
+file buildings.png
+```
+
+4. Used steganography tool:
+
+```bash id="f4"
+zsteg buildings.png
+```
+
+5. Found hidden flag in output
+
+---
+
+### 🏁 Flag
+
+```id="f5"
+picoCTF{h1d1ng_1n_th3_b1t5}
+```
+
+---
+
+### 💡 Key Learning
+
+* LSB steganography hides data in pixel bits
+* Basic checks (metadata, strings) are important
+* Tools like `zsteg` make detection easier
+
+---
+
+## 📄 Challenge: Packets Primer (PCAP Analysis)
+
+### 🔍 Overview
+
+The goal was to analyze a PCAP file and extract the hidden flag.
+
+---
+
+### 🧠 Analysis
+
+* PCAP contained raw network packets
+* Some readable text was visible
+
+---
+
+### ⚙️ Steps
+
+1. Opened file:
+
+```bash id="f6"
+cat network-dump.flag.pcap
+```
+
+2. Observed readable characters in output
+
+3. Reconstructed flag manually by removing spaces
+
+---
+
+### 🏁 Flag
+
+```id="f7"
+picoCTF{p4ck37_5h4rk_b9d53765}
+```
+
+---
+
+### 💡 Key Learning
+
+* PCAP files may contain plain text data
+* Simple tools like `cat` and `strings` can help
+* Pattern recognition is important
+
+---
+
+## 📄 Challenge: MOONWALK 1 (SSTV)
+
+### 🔍 Overview
+
+The challenge involved decoding an audio file that contained hidden image data using SSTV.
+
+---
+
+### 🧠 Analysis
+
+* Audio contained unusual “beeping” sounds
+* Identified as SSTV (Slow Scan Television signal)
+* SSTV encodes images into audio
+
+---
+
+### ⚙️ Steps
+
+1. Cloned SSTV tool:
+
+```bash id="f8"
+git clone https://github.com/tristanheaven/sstv.git
+cd sstv
+sudo python3 setup.py install
+```
+
+2. Decoded audio:
+
+```bash id="f9"
+sstv -d message.wav -o result.png
+```
+
+3. Opened generated image
+
+---
+
+### 🏁 Flag
+
+```id="f10"
+picoCTF{beep_boop_im_in_space}
+```
+
+---
+
+### 💡 Key Learning
+
+* SSTV converts images into audio signals
+* Audio analysis is important in forensics
+* Tools can simplify complex decoding
+
+---
+
+## 🧠 Final Forensics Learnings
+
+* Always start with basic checks (metadata, strings)
+* Hidden data may exist in images, audio, or network traffic
+* Use specialized tools when needed
+* Pattern recognition is a key skill
+
+---
+----------------------------------------------------------------------------------------------------------------------
+# 🔐 Reverse Engineering Writeups
+
+---
+
+## 📄 Challenge: VaultDoor1
+
+### 🔍 Overview
+
+The goal was to find the correct password by analyzing a Java program.
+
+---
+
+### 🧠 Analysis
+
+* The program checks the password using multiple `charAt()` conditions
+* Each character is verified at a specific index
+* The full password is not stored directly
+
+---
+
+### ⚙️ Steps
+
+1. Observed all `charAt(index) == value` conditions
+2. Created an empty string of required length
+3. Placed each character at its correct index
+4. Combined all characters
+
+---
+
+### 🏁 Flag
+
+```id="r1"
+picoCTF{d35cr4mbl3_tH3_cH4r4cT3r5_d52565}
+```
+
+---
+
+### 💡 Key Learning
+
+* Hardcoded checks can be reversed
+* Index-based validation reveals the password
+* Static analysis is often enough
+
+---
+
+## 📄 Challenge: VaultDoor3
+
+### 🔍 Overview
+
+The challenge required reversing a shuffled string to obtain the original password.
+
+---
+
+### 🧠 Analysis
+
+* Input string was rearranged using multiple loops
+* Target string was provided
+* Needed to reverse the transformation logic
+
+---
+
+### ⚙️ Steps
+
+1. Created an empty array of size 32
+2. Applied reverse logic for each loop:
+
+   * First 8 → direct copy
+   * Next 8 → reversed mapping
+   * Even indices → shifted positions
+   * Odd indices → direct placement
+3. Combined all characters
+
+---
+
+### 🛠️ Script
+
+```python id="r2"
+def solve_vault():
+    target = "jU5t_a_sna_3lpm15g64e_u_4_m1r74d"
+    
+    original = [''] * 32
+    
+    for i in range(0, 8):
+        original[i] = target[i]
+        
+    for i in range(8, 16):
+        original[23 - i] = target[i]
+        
+    for i in range(16, 32, 2):
+        original[46 - i] = target[i]
+        
+    for i in range(31, 16, -2):
+        original[i] = target[i]
+        
+    flag = "".join(original)
+    print(f"picoCTF{{{flag}}}")
+
+solve_vault()
+```
+
+---
+
+### 🏁 Flag
+
+```id="r3"
+picoCTF{jU5t_a_s1mpl3_an4gr4m_4_u_64}
+```
+
+---
+
+### 💡 Key Learning
+
+* Reverse logic is key in RE
+* Index manipulation is commonly used
+* Python helps automate reconstruction
+
+---
+
+## 📄 Challenge: VaultDoor4
+
+### 🔍 Overview
+
+The goal was to decode a byte array containing values in different number formats.
+
+---
+
+### 🧠 Analysis
+
+* Byte array included:
+
+  * Decimal
+  * Hexadecimal
+  * Octal
+  * Characters
+* Each value represented an ASCII character
+
+---
+
+### ⚙️ Steps
+
+1. Converted decimal values to ASCII
+2. Converted hexadecimal values
+3. Converted octal values
+4. Combined all parts
+
+---
+
+### 🏁 Flag
+
+```id="r4"
+picoCTF{jU5t_4_bUnCh_0f_byt3s_64e13d00b2}
+```
+
+---
+
+### 💡 Key Learning
+
+* Number systems are important in RE
+* Octal (0 prefix) can be tricky
+* ASCII mapping is frequently used
+
+---
+
+## 📄 Challenge: VaultDoor5
+
+### 🔍 Overview
+
+The challenge involved reversing two layers of encoding.
+
+---
+
+### 🧠 Analysis
+
+* Encoding used:
+
+  * URL Encoding
+  * Base64 Encoding
+* Needed to reverse both layers
+
+---
+
+### ⚙️ Steps
+
+1. Decoded Base64 string
+2. Decoded URL-encoded result
+3. Retrieved original string
+
+---
+
+### 🛠️ Script
+
+```python id="r5"
+import base64
+from urllib.parse import unquote
+
+expected = "JTYzJTMwJTZlJTc2JTMzJTcyJTc0JTMxJTZlJTY3JTVmJTY2JTcyJTMwJTZkJTVmJTYyJTYxJTM1JTY1JTVmJTM2JTM0JTVmJTM0JTYyJTYyJTMyJTMyJTM3JTMyJTMx"
+
+decoded = base64.b64decode(expected)
+flag = unquote(decoded.decode())
+
+print(flag)
+```
+
+---
+
+### 🏁 Flag
+
+```id="r6"
+picoCTF{c0nv3rt1ng_fr0m_ba5e_64_4bb22721}
+```
+
+---
+
+### 💡 Key Learning
+
+* Multiple encoding layers are common
+* Always reverse in correct order
+* Encoding ≠ encryption
+
+---
+
+## 🧠 Final Reverse Engineering Learnings
+
+* Understand logic before coding
+* Break problems into small steps
+* Use scripts to automate repetitive tasks
+* Think in reverse (how it was built → undo it)
+
+---
